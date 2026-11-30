@@ -26,7 +26,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-oauth2-resource-server")
     implementation("org.springframework.boot:spring-boot-starter-validation")
     implementation("org.springframework.boot:spring-boot-starter-webflux")
-    implementation("org.springdoc:springdoc-openapi-starter-webflux-ui:3.2.0")
+    implementation("org.springdoc:springdoc-openapi-starter-webflux-ui:3.2.1")
     implementation("org.mapstruct:mapstruct:1.6.3")
 
     compileOnly("org.projectlombok:lombok")
@@ -39,7 +39,7 @@ dependencies {
     // Dependencias transitivas con CVE corregible que detecta el escaneo Trivy del pipeline.
     // El cliente de Kafka arrastra compresión nativa: se fuerzan las versiones con los CVE cerrados.
     constraints {
-        implementation("at.yawk.lz4:lz4-java:1.13.0") {
+        implementation("at.yawk.lz4:lz4-java:1.14.1") {
             because("CVE-2026-106451, ejecución de código por manejo inseguro de temporales")
         }
         implementation("org.xerial.snappy:snappy-java:1.1.10.12") {
