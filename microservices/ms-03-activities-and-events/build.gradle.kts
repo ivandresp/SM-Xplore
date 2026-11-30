@@ -30,7 +30,7 @@ dependencies {
     // starter y no spring-kafka suelto: sin el auto-configurador de Kafka no hay KafkaTemplate ni
     // contenedor de listeners, asi que el relay del outbox y el consumidor de sitios no arrancaban.
     implementation("org.springframework.boot:spring-boot-starter-kafka")
-    implementation("org.springdoc:springdoc-openapi-starter-webflux-ui:3.2.0")
+    implementation("org.springdoc:springdoc-openapi-starter-webflux-ui:3.2.1")
     implementation("org.mapstruct:mapstruct:1.6.3")
     // Reporte PDF de planificacion; ya se usa en ms-01 con la misma version.
     implementation("com.github.librepdf:openpdf:3.0.5")
@@ -48,7 +48,7 @@ dependencies {
     // El cliente de Kafka arrastra compresion nativa; se fuerzan las versiones con los CVE cerrados
     // que ya usan ms-02 y ms-05, para que el escaneo Trivy del pipeline no marque la imagen de ms-03.
     constraints {
-        implementation("at.yawk.lz4:lz4-java:1.13.0") {
+        implementation("at.yawk.lz4:lz4-java:1.14.1") {
             because("CVE-2026-106451: ejecucion arbitraria de codigo en lz4-java 1.11.2")
         }
         implementation("org.xerial.snappy:snappy-java:1.1.10.9") {
@@ -58,7 +58,7 @@ dependencies {
         implementation("com.ongres.scram:scram-client:3.4") {
             because("CVE-2026-53712: fallo de autenticacion en scram-client 3.2")
         }
-        implementation("com.ongres.scram:scram-common:3.3") {
+        implementation("com.ongres.scram:scram-common:3.4") {
             because("Debe seguir la version de scram-client, CVE-2026-53712")
         }
     }
