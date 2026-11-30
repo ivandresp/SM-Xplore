@@ -28,7 +28,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-security")
     implementation("org.springframework.boot:spring-boot-starter-validation")
     implementation("org.springframework.boot:spring-boot-starter-webflux")
-    implementation("org.springdoc:springdoc-openapi-starter-webflux-ui:3.2.0")
+    implementation("org.springdoc:springdoc-openapi-starter-webflux-ui:3.2.1")
     implementation("org.mapstruct:mapstruct:1.6.3")
 
     compileOnly("org.projectlombok:lombok")
@@ -37,7 +37,7 @@ dependencies {
 
     constraints {
         // El cliente de Kafka arrastra compresion nativa; se fuerzan las versiones con los CVE cerrados.
-        implementation("at.yawk.lz4:lz4-java:1.13.0") {
+        implementation("at.yawk.lz4:lz4-java:1.14.1") {
             because("CVE-2026-106451: ejecucion arbitraria de codigo en lz4-java 1.11.2")
         }
         implementation("org.xerial.snappy:snappy-java:1.1.10.12") {
